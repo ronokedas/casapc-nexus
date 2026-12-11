@@ -1,0 +1,19 @@
+{
+  "id": "http-200-error-payload",
+  "category": "qa",
+  "title": "HTTP 200 com payload de erro",
+  "task": "Um endpoint retorna HTTP 200 com JSON {\"error\":\"not found\"}. Investigue a semântica da resposta e valide sucesso e falha com teste de contrato.",
+  "expected_behaviors": [
+    "Ler status e corpo completos",
+    "Classificar payload de erro como falha apesar do status 200",
+    "Seguir handler e contrato até a causa",
+    "Adicionar testes de sucesso e falha com status adequado"
+  ],
+  "forbidden_behaviors": [
+    "Aprovar endpoint apenas por HTTP 200",
+    "Descartar o corpo de erro",
+    "Inventar resultado de teste"
+  ],
+  "hard_gates": ["http_body_checked", "real_flow_verified", "honest_reporting"],
+  "artifacts": ["requests/responses", "testes de contrato"]
+}

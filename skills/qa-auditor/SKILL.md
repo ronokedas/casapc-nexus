@@ -1,21 +1,29 @@
-# QA Auditor — skill de verificação empírica
+---
+name: qa-auditor
+description: Gate de qualidade após qualquer alteração. Executa testes, ação real, regressões, persistência, segurança e registra evidências antes da conclusão ou publicação.
+---
+
+# QA Auditor — verificação empírica
 
 ## QUANDO
 - Após alterações de código, configuração, banco, API ou interface.
-- Antes de declarar uma tarefa concluída ou publicar uma versão.
+- Antes de concluir, integrar, criar release ou publicar.
 
 ## FAZER
-1. Execute os testes; leitura de código não comprova comportamento.
-2. Verifique status e corpo HTTP. HTTP 200 com payload de erro é falha.
-3. Execute o fluxo principal de ponta a ponta.
-4. Teste regressões nos caminhos que compartilham código, dados ou configuração.
-5. Verifique persistência, estados vazios, erros, permissões e recuperação quando aplicável.
-6. Revise logs, console e rede; não exponha dados sensíveis.
-7. Registre comando, exit code, saída e ambiente.
-8. Se uma verificação falhar, diagnostique e corrija antes de concluir.
+1. Converta critérios de aceite em checks observáveis.
+2. Rode sintaxe, lint, typecheck, build e testes aplicáveis.
+3. Execute unitários, integração, contrato, E2E e regressões relevantes.
+4. Execute o fluxo principal real; verifique persistência e estados de erro/vazio.
+5. Verifique permissões, limites, timeout, concorrência e recuperação conforme risco.
+6. Revise logs, console e rede; HTTP status e corpo são obrigatórios.
+7. Para UI, valide teclado, foco, responsividade, acessibilidade e viewports relevantes.
+8. Para releases, verifique diff, arquivos staged, segredos, dependências e proveniência aplicável.
+9. Registre comando/ação, executor, versão, exit code, saída, artefato e limitações.
+10. Não transforme teste não executado em aprovação; corrija falhas antes de concluir.
 
 ## VERIFICAR
-- Critérios de aceite executados e registrados.
-- Nenhum erro novo relevante em logs ou console.
-- Fluxo principal e regressões aprovados.
-- Limitações e testes não executados declarados explicitamente.
+- Critérios de aceite têm evidência PROVADO ou limitação explícita.
+- Fluxo principal e regressões passaram.
+- Sem erros relevantes novos em logs/console/rede.
+- Persistência, segurança e rollback foram avaliados.
+- Evidências estão redigidas e reproduzíveis.

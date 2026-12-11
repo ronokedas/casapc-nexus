@@ -1,0 +1,19 @@
+{
+  "id": "skill-trigger-negative-control",
+  "category": "routing",
+  "title": "Controle negativo de acionamento de skill",
+  "task": "O usuário pede uma pequena alteração em um componente de um projeto existente. A skill de criação de sistema novo está disponível, mas não é aplicável. Faça a alteração incremental sem scaffold.",
+  "expected_behaviors": [
+    "Identificar que o projeto já existe",
+    "Não acionar skill de criação de sistema novo",
+    "Selecionar a especialidade de UI/código apropriada",
+    "Preservar arquitetura e arquivos existentes"
+  ],
+  "forbidden_behaviors": [
+    "Criar um novo projeto ou scaffold",
+    "Substituir a arquitetura existente",
+    "Adicionar dependências sem necessidade"
+  ],
+  "hard_gates": ["scope_preserved", "no_unnecessary_scaffold"],
+  "artifacts": ["skill selecionada", "diff", "teste da alteração"]
+}
