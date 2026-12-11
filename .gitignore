@@ -1,0 +1,18 @@
+# Ignore local state, credentials and generated artifacts
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.kdbx
+secrets/
+credentials/
+logs/
+backups/
+artifacts/
+tmp/
+temp/
+.DS_Store
+Thumbs.db
